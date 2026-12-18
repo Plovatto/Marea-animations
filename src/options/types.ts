@@ -34,7 +34,7 @@ export interface NumericOptions {
   seed: number
 }
 
-export interface MareOptions extends NumericOptions {
+export interface MareaOptions extends NumericOptions {
   style: StyleName
   colors: string[]
   background: string
@@ -70,7 +70,7 @@ export type PresetName =
   | 'lagoon'
   | 'glow'
 
-export type MareInput = Partial<Omit<MareOptions, 'colors'>> & {
+export type MareaInput = Partial<Omit<MareaOptions, 'colors'>> & {
   preset?: PresetName | (string & {})
   colors?: string[] | string
   harmony?: Harmony

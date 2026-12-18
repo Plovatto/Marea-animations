@@ -13,15 +13,15 @@ export interface Surface {
   release(): void
 }
 
-export type MareTarget = HTMLCanvasElement | HTMLElement | string
+export type MareaTarget = HTMLCanvasElement | HTMLElement | string
 
-function resolveElement(target: MareTarget): HTMLElement {
+function resolveElement(target: MareaTarget): HTMLElement {
   const element = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target
-  if (!element) throw new Error(`[mare] no element matches "${String(target)}"`)
+  if (!element) throw new Error(`[marea] no element matches "${String(target)}"`)
   return element
 }
 
-export function createSurface(target: MareTarget): Surface {
+export function createSurface(target: MareaTarget): Surface {
   const element = resolveElement(target)
   if (element instanceof HTMLCanvasElement) {
     return { canvas: element, host: element, release: () => undefined }

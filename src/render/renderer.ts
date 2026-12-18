@@ -116,7 +116,7 @@ export class Renderer {
     const gl =
       canvas.getContext('webgl2', CONTEXT_ATTRIBUTES) ??
       canvas.getContext('webgl', CONTEXT_ATTRIBUTES)
-    if (!gl) throw new Error('[mare] WebGL is not available')
+    if (!gl) throw new Error('[marea] WebGL is not available')
     this.gl = gl
     this.context = {
       gl,

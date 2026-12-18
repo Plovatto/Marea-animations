@@ -1,6 +1,6 @@
-import type { MareInput, PresetName } from './types'
+import type { MareaInput, PresetName } from './types'
 
-export const presets: Record<PresetName, MareInput> = {
+export const presets: Record<PresetName, MareaInput> = {
   silk: {
     style: 'silk',
     colors: ['#2b0f54', '#8e1f6b', '#e0476a', '#ff9a7a', '#ffe1c4'],
