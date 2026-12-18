@@ -6,8 +6,8 @@ Only the latest version published to npm receives security fixes.
 
 | Version | Supported |
 | :------ | :-------- |
-| 2.x     | Yes       |
-| < 2.0   | No        |
+| Latest  | Yes       |
+| Older   | No        |
 
 ## Reporting a vulnerability
 
