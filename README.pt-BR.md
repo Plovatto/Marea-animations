@@ -1,10 +1,63 @@
-# Marea
+<div align="center">
+  <a href="https://marea-animations.plovatto.dev/">
+    <img alt="Marea: movimento com toque de seda. Fundos animados em WebGL sem dependências, tipados, para JS puro, web components e React, sobre um fundo que passa pelos presets glow, aurora, orchid, midnight e lava" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/hero-pt.webp" width="100%">
+  </a>
 
-[English](README.md) · **Português**
+  <br>
+  <br>
 
-Fundos animados em WebGL: seda 3D, gradiente de malha, aurora, metal líquido, linhas fluidas, bolhas de lava, ondas em camadas, dunas de terreno, campos de fluxo e fitas. Zero dependências, tipado, com API vanilla, web component e componente React.
+<a href="https://marea-animations.plovatto.dev/"><img alt="Ver a demo" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/btn-live-pt.webp" height="48"></a>
+&nbsp;
+<a href="https://www.npmjs.com/package/@plovatto/marea-animations"><img alt="npm" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/btn-npm.webp" height="48"></a>
+&nbsp;
+<a href="https://github.com/Plovatto/marea-animations/blob/main/README.md"><img alt="English version" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/btn-lang-pt.webp" height="48"></a>
 
-**[Demo ao vivo](https://plovatto.github.io/marea-animations/)**
+  <br>
+  <br>
+
+<a href="https://github.com/Plovatto/marea-animations/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Plovatto/marea-animations/ci.yml?branch=main&style=flat-square&label=CI"></a>
+<a href="https://www.npmjs.com/package/@plovatto/marea-animations"><img alt="npm" src="https://img.shields.io/npm/v/@plovatto/marea-animations?style=flat-square&color=1a9ca6"></a>
+<a href="https://bundlephobia.com/package/@plovatto/marea-animations"><img alt="Tamanho minificado e comprimido" src="https://img.shields.io/bundlephobia/minzip/@plovatto/marea-animations?style=flat-square&label=size"></a>
+<img alt="Sem dependências" src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square">
+<img alt="TypeScript" src="https://img.shields.io/badge/types-included-3178c6?style=flat-square">
+<a href="https://github.com/Plovatto/marea-animations/blob/main/LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square"></a>
+</div>
+
+<br>
+
+<p align="center">Fundos animados em WebGL: seda 3D, gradiente mesh, aurora, metal líquido, linhas, bolhas de lava, ondas em camadas, dunas, campos de fluxo e fitas. Sem dependências, tipado, com API em JS puro, um web component e um componente React.</p>
+
+<p align="center"><img alt="" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/brand-stripe.svg" width="100%" height="8"></p>
+
+<details>
+<summary><strong>Sumário</strong></summary>
+
+- [Dez estilos](#dez-estilos)
+- [Presets](#presets)
+- [Instalação](#instalação)
+- [Uso](#uso)
+- [Opções](#opções)
+- [Métodos](#métodos)
+- [Como funciona](#como-funciona)
+- [Teste no celular](#teste-no-celular)
+- [Desenvolvimento](#desenvolvimento)
+- [Contribuição](#contribuição)
+- [Segurança](#segurança)
+- [Histórico de versões](#histórico-de-versões)
+- [Autoria](#autoria)
+- [Licença](#licença)
+
+</details>
+
+## Dez estilos
+
+Troque o visual com uma opção. Todos os estilos aceitam as mesmas cores, velocidade, ponteiro e qualidade.
+
+<img alt="Os dez estilos: silk, mesh, aurora, liquid, lines, blobs, waves, dunes, flow e ribbons, cada um com o preset que o usa" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/styles-pt.webp" width="100%">
+
+## Presets
+
+<img alt="Os 19 presets em uma grade, de silk e ocean a lagoon e glow, além de cores próprias e harmonias de cores" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/presets-pt.webp" width="100%">
 
 ## Instalação
 
@@ -13,6 +66,8 @@ npm install @plovatto/marea-animations
 ```
 
 ## Uso
+
+<img alt="Três jeitos de usar: a classe Marea em JavaScript puro, o elemento customizado marea-gradient e o componente React MareaGradient" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/usage-pt.webp" width="100%">
 
 ```html
 <canvas id="bg" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1"></canvas>
@@ -98,15 +153,61 @@ O pacote também exporta `presets`, `defaults`, `easings`, `paletteFrom`, `hexTo
 - `dunes` é uma malha deslocada de verdade: relevo Perlin, camadas de cor simplex e granulado animado, enquadrada pelo tamanho do canvas em pixels CSS para ficar igual em qualquer densidade de pixels.
 - A animação pausa fora da tela e em abas ocultas, se recupera de um contexto WebGL perdido e aplica dithering na saída contra bandas de cor.
 
+<img alt="Feito para o fundo: sem dependências, transições em OKLab, qualidade adaptativa, pausa fora da tela, efeitos de ponteiro e rolagem, e movimento reduzido" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/features-pt.webp" width="100%">
+
+## Teste no celular
+
+<a href="https://marea-animations.plovatto.dev/"><img alt="Um QR code para marea-animations.plovatto.dev, ao lado do endereço da demo e do nome do pacote no npm" src="https://raw.githubusercontent.com/Plovatto/marea-animations/main/.github/assets/demo-pt.webp" width="100%"></a>
+
 ## Desenvolvimento
 
+<details>
+<summary>Rodar a demo e as verificações</summary>
+
+Requer [Node.js](https://nodejs.org/) 24 (veja o [`.nvmrc`](.nvmrc)) e npm.
+
 ```bash
+git clone https://github.com/Plovatto/marea-animations.git
+cd marea-animations
 npm install
 npm run dev
 ```
 
-Depois abra `http://localhost:5173/demo/`. Verificações: `npm run format:check`, `lint`, `typecheck`, `test`, `check:dead`, `check:dupes`, `check:arch` e `build`.
+Depois abra `http://localhost:5173/demo/`.
+
+| Comando                | Descrição                                                 |
+| :--------------------- | :-------------------------------------------------------- |
+| `npm run dev`          | Inicia a demo com recarregamento automático               |
+| `npm run build`        | Gera a biblioteca e as declarações de tipos               |
+| `npm run build:demo`   | Gera o site da demo                                       |
+| `npm run lint`         | Roda o ESLint                                             |
+| `npm run typecheck`    | Roda a checagem de tipos                                  |
+| `npm test`             | Roda os testes                                            |
+| `npm run format:check` | Confere a formatação com o Prettier                       |
+| `npm run check:dead`   | Procura arquivos e exports sem uso com o knip             |
+| `npm run check:dupes`  | Procura código duplicado com o jscpd                      |
+| `npm run check:arch`   | Confere as regras de dependência com o dependency-cruiser |
+
+Todo pull request roda essas verificações no [workflow de CI](.github/workflows/ci.yml). Publicar uma release no GitHub roda tudo de novo e publica o pacote no npm com proveniência.
+
+</details>
+
+## Contribuição
+
+Leia o [guia de contribuição](CONTRIBUTING.md) e o [código de conduta](CODE_OF_CONDUCT.md).
+
+## Segurança
+
+Reporte vulnerabilidades como descrito na [política de segurança](SECURITY.md).
+
+## Histórico de versões
+
+As mudanças estão no [changelog](CHANGELOG.md).
+
+## Autoria
+
+Feito por [@Plovatto](https://github.com/Plovatto).
 
 ## Licença
 
-MIT
+Distribuído sob a [licença MIT](LICENSE).
