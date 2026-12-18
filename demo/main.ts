@@ -1,20 +1,21 @@
 import {
   defaults,
-  Mare,
+  Marea,
   paletteFrom,
   presets,
   type Harmony,
-  type MareInput,
-  type MareOptions,
+  type MareaInput,
+  type MareaOptions,
   type PointerMode,
   type PresetName,
   type StyleName,
 } from '../src/index'
+import { accentStops, applyTone } from './tone'
 import { applyTranslations, initialLang, translate, type Lang, type MessageKey } from './i18n'
 
 type NumericKey = {
-  [K in keyof MareOptions]: MareOptions[K] extends number ? K : never
-}[keyof MareOptions]
+  [K in keyof MareaOptions]: MareaOptions[K] extends number ? K : never
+}[keyof MareaOptions]
 
 interface SliderSpec {
   key: NumericKey
@@ -83,7 +84,7 @@ const HARMONIES: Harmony[] = ['analogous', 'complementary', 'triadic', 'monochro
 
 const $ = <T extends HTMLElement>(selector: string): T => document.querySelector<T>(selector) as T
 
-const mare = new Mare('#stage', { preset: 'silk' })
+const marea = new Marea('#stage', { preset: 'silk' })
 let lang: Lang = initialLang()
 let activePreset: PresetName | null = 'silk'
 let stopTour: (() => void) | null = null
@@ -114,8 +115,8 @@ function setPressed(container: HTMLElement, value: string | null): void {
   })
 }
 
-function apply(input: MareInput, fromPreset: PresetName | null = null): void {
-  mare.set(input)
+function apply(input: MareaInput, fromPreset: PresetName | null = null): void {
+  marea.set(input)
   activePreset = fromPreset
   sync()
 }
@@ -148,13 +149,16 @@ function buildSegments(
 
 function buildSliders(): void {
   const root = $('#sliders')
-  for (const group of SLIDER_GROUPS) {
-    const section = document.createElement('section')
-    section.className = 'group'
-    const title = document.createElement('h2')
+  SLIDER_GROUPS.forEach((group, index) => {
+    const section = document.createElement('details')
+    section.className = 'group fold'
+    section.open = index === 0
+    const title = document.createElement('summary')
     title.className = 'group-title'
     title.dataset.i18n = group.title
-    section.append(title)
+    const body = document.createElement('div')
+    body.className = 'fold-body'
+    section.append(title, body)
     for (const spec of group.sliders) {
       const label = document.createElement('label')
       label.className = 'slider'
@@ -165,15 +169,15 @@ function buildSliders(): void {
       Object.assign(input, { type: 'range', min: spec.min, max: spec.max, step: spec.step })
       input.dataset.key = spec.key
       input.addEventListener('input', () => {
-        mare.set({ [spec.key]: Number(input.value) }, { duration: 260, easing: 'easeOut' })
+        marea.set({ [spec.key]: Number(input.value) }, { duration: 260, easing: 'easeOut' })
         activePreset = null
         sync()
       })
       label.append(name, output, input)
-      section.append(label)
+      body.append(label)
     }
     root.append(section)
-  }
+  })
 }
 
 const SWATCHES = 5
@@ -189,7 +193,7 @@ function buildSwatches(): void {
     const input = document.createElement('input')
     input.type = 'color'
     input.addEventListener('input', () => {
-      const colors = [...mare.options.colors]
+      const colors = [...marea.options.colors]
       colors[swatchIndex(i, colors.length)] = input.value
       apply({ colors }, null)
     })
@@ -214,7 +218,7 @@ function randomPalette(): void {
   apply({ colors: paletteFrom(hex, harmony) })
 }
 
-function codeFor(config: MareInput): string {
+function codeFor(config: MareaInput): string {
   const changed = Object.fromEntries(
     Object.entries(config).filter(([key, value]) => {
       const base = (defaults as unknown as Record<string, unknown>)[key]
@@ -222,11 +226,11 @@ function codeFor(config: MareInput): string {
     }),
   )
   const body = JSON.stringify(changed, null, 2).replace(/"([a-zA-Z]+)":/g, '$1:')
-  return `import { Mare } from "@plovatto/mare-animations";\n\nconst mare = new Mare("#hero", ${body});`
+  return `import { Marea } from "@plovatto/marea-animations";\n\nconst marea = new Marea("#hero", ${body});`
 }
 
 function sync(): void {
-  const options = mare.options
+  const options = marea.options
   setPressed($('#presets'), activePreset)
   setPressed($('#styles'), options.style)
   setPressed($('#pointer-modes'), options.pointer)
@@ -246,14 +250,19 @@ function sync(): void {
     if (input.parentElement) input.parentElement.style.background = color
   })
   document.body.style.background = options.background
-  $('#code').textContent = codeFor(mare.toJSON())
+  const themeColors = activePreset ? (presets[activePreset].colors as string[]) : options.colors
+  applyTone(themeColors, [$('.topbar'), $('.hero')])
+  const stops = accentStops(options.colors)
+  document.documentElement.style.setProperty('--accent-stops', stops.join(', '))
+  document.documentElement.style.setProperty('--accent', stops[0] ?? '')
+  $('#code').textContent = codeFor(marea.toJSON())
 }
 
 function setLang(next: Lang): void {
   lang = next
   applyTranslations(lang)
   $('#lang').textContent = lang === 'pt' ? 'EN' : 'PT'
-  $('#play').textContent = translate(lang, mare.playing ? 'pause' : 'play')
+  $('#play').textContent = translate(lang, marea.playing ? 'pause' : 'play')
   $('#cycle').textContent = translate(lang, stopTour ? 'stopCycle' : 'cycle')
   $<HTMLSelectElement>('#harmony')
     .querySelectorAll('option')
@@ -262,12 +271,12 @@ function setLang(next: Lang): void {
 
 function wire(): void {
   $('#pulse').addEventListener('click', () => {
-    mare.pulse(1)
-    mare.splash(0.5, 0.5, 1)
+    marea.pulse(1)
+    marea.splash(0.5, 0.5, 1)
   })
   $('#play').addEventListener('click', () => {
-    if (mare.playing) mare.pause()
-    else mare.play()
+    if (marea.playing) marea.pause()
+    else marea.play()
     setLang(lang)
   })
   $('#cycle').addEventListener('click', () => {
@@ -278,7 +287,7 @@ function wire(): void {
       const names = Object.keys(presets) as PresetName[]
       const start = Math.max(0, names.indexOf(activePreset ?? 'silk')) + 1
       const order = [...names.slice(start), ...names.slice(0, start)]
-      const stopCycle = mare.cycle(order, { interval: 6000, duration: 2400 })
+      const stopCycle = marea.cycle(order, { interval: 6000, duration: 2400 })
       const syncTimer = window.setInterval(() => {
         activePreset = null
         sync()
@@ -295,11 +304,11 @@ function wire(): void {
   copyOnClick('#code', '#copy')
   copyOnClick('#install-command', '#copy-install')
   $('#snapshot').addEventListener('click', async () => {
-    const blob = await mare.snapshot()
+    const blob = await marea.snapshot()
     if (!blob) return
     const link = Object.assign(document.createElement('a'), {
       href: URL.createObjectURL(blob),
-      download: 'mare.png',
+      download: 'marea.png',
     })
     link.click()
     URL.revokeObjectURL(link.href)

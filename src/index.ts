@@ -1,12 +1,12 @@
-export { Mare, type CycleItem, type CycleOptions } from './mare'
+export { Marea, type CycleItem, type CycleOptions } from './marea'
 export { defaults } from './options/defaults'
 export { presets } from './options/presets'
 export { hexToOklab, oklabToHex, paletteFrom, type Harmony } from './core/color'
 export { easings, type Easing, type EasingFunction, type EasingName } from './core/easing'
-export type { MareTarget } from './runtime/surface'
+export type { MareaTarget } from './runtime/surface'
 export type {
-  MareInput,
-  MareOptions,
+  MareaInput,
+  MareaOptions,
   PointerMode,
   PresetName,
   Quality,
@@ -14,4 +14,4 @@ export type {
   TransitionOptions,
 } from './options/types'
 
-export { Mare as default } from './mare'
+export { Marea as default } from './marea'

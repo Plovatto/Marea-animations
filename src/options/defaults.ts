@@ -1,6 +1,6 @@
-import type { MareOptions, NumericOptions, StyleName } from './types'
+import type { MareaOptions, NumericOptions, StyleName } from './types'
 
-export const defaults: MareOptions = {
+export const defaults: MareaOptions = {
   style: 'silk',
   colors: ['#2b0f54', '#8e1f6b', '#e0476a', '#ff9a7a', '#ffe1c4'],
   background: '#14061f',

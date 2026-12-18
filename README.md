@@ -1,13 +1,15 @@
-# Maré
+# Marea
+
+**English** · [Português](README.pt-BR.md)
 
 Animated WebGL backgrounds: 3D silk, mesh gradient, aurora, liquid metal, flowing lines, lava blobs, layered waves, terrain dunes, flow fields and ribbons. Zero dependencies, typed, with a vanilla API, a web component and a React component.
 
-**[Live demo](https://plovatto.github.io/mare-animations/)**
+**[Live demo](https://plovatto.github.io/marea-animations/)**
 
 ## Install
 
 ```bash
-npm install @plovatto/mare-animations
+npm install @plovatto/marea-animations
 ```
 
 ## Usage
@@ -16,9 +18,9 @@ npm install @plovatto/mare-animations
 <canvas id="bg" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1"></canvas>
 
 <script type="module">
-  import { Mare } from '@plovatto/mare-animations'
+  import { Marea } from '@plovatto/marea-animations'
 
-  const bg = new Mare('#bg', { preset: 'silk' })
+  const bg = new Marea('#bg', { preset: 'silk' })
 
   bg.set({ colors: ['#0a3d91', '#4dd0e1', '#d6fbff'] })
   bg.preset('aurora', { duration: 2000 })
@@ -31,25 +33,25 @@ Call `bg.destroy()` when the element leaves the page. Color changes are interpol
 
 ```html
 <script type="module">
-  import '@plovatto/mare-animations/element'
+  import '@plovatto/marea-animations/element'
 </script>
 
-<mare-gradient preset="nightfall" style="height: 100vh"></mare-gradient>
+<marea-gradient preset="nightfall" style="height: 100vh"></marea-gradient>
 ```
 
-Every option is also an attribute in kebab-case (`pointer-strength="0.8"`). The style name is the `effect` attribute, and the instance is available as `element.mare`.
+Every option is also an attribute in kebab-case (`pointer-strength="0.8"`). The style name is the `effect` attribute, and the instance is available as `element.marea`.
 
 ### React
 
 ```jsx
-import { MareGradient } from '@plovatto/mare-animations/react'
+import { MareaGradient } from '@plovatto/marea-animations/react'
 
 export function Hero() {
-  return <MareGradient preset="ocean" effect="silk" style={{ height: '100vh' }} />
+  return <MareaGradient preset="ocean" effect="silk" style={{ height: '100vh' }} />
 }
 ```
 
-The component accepts every option as a prop, takes the style name as `effect` (`style` is the CSS prop), applies prop changes with a transition and exposes the `Mare` instance through `ref`. It needs React 19.
+The component accepts every option as a prop, takes the style name as `effect` (`style` is the CSS prop), applies prop changes with a transition and exposes the `Marea` instance through `ref`. It needs React 19.
 
 ## Options
 

@@ -55,7 +55,7 @@ export class ShaderProgram {
     this.gl = gl
     this.parallel = context.parallel
     const program = gl.createProgram()
-    if (!program) throw new Error('[mare] could not create a WebGL program')
+    if (!program) throw new Error('[marea] could not create a WebGL program')
     this.program = program
     this.shaders = [
       this.compile(gl.VERTEX_SHADER, translate(vertex, context.dialect, 'vertex')),
@@ -73,7 +73,7 @@ export class ShaderProgram {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       const log = this.shaders.map((s) => gl.getShaderInfoLog(s)).join('\n')
       throw new Error(
-        `[mare] shader failed to link: ${gl.getProgramInfoLog(program) ?? ''}\n${log}`,
+        `[marea] shader failed to link: ${gl.getProgramInfoLog(program) ?? ''}\n${log}`,
       )
     }
     for (const name of UNIFORM_NAMES) this.locations.set(name, gl.getUniformLocation(program, name))
@@ -98,7 +98,7 @@ export class ShaderProgram {
 
   private compile(type: number, source: string): WebGLShader {
     const shader = this.gl.createShader(type)
-    if (!shader) throw new Error('[mare] could not create a shader')
+    if (!shader) throw new Error('[marea] could not create a shader')
     this.gl.shaderSource(shader, source)
     this.gl.compileShader(shader)
     return shader

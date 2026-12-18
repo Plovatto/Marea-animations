@@ -2,23 +2,23 @@ import { hexToLinear, hexToRgb, paletteFrom, resamplePalette } from '../core/col
 import type { Vec3 } from '../core/math'
 import { defaults, NUMERIC_KEYS, POINTER_MODES, STYLE_NAMES } from './defaults'
 import { presets } from './presets'
-import type { MareInput, MareOptions, NumericOptions, PresetName, StyleName } from './types'
+import type { MareaInput, MareaOptions, NumericOptions, PresetName, StyleName } from './types'
 
 const isPreset = (name: string): name is PresetName => Object.hasOwn(presets, name)
 
-function expandPreset(input: MareInput): MareInput {
+function expandPreset(input: MareaInput): MareaInput {
   const { preset, ...rest } = input
   if (preset === undefined) return rest
   if (!isPreset(preset)) {
-    console.warn(`[mare] unknown preset "${preset}"`)
+    console.warn(`[marea] unknown preset "${preset}"`)
     return rest
   }
   return { ...presets[preset], ...rest }
 }
 
 function toColorList(
-  colors: MareInput['colors'],
-  harmony: MareInput['harmony'],
+  colors: MareaInput['colors'],
+  harmony: MareaInput['harmony'],
 ): string[] | undefined {
   if (colors === undefined) return undefined
   if (typeof colors === 'string') {
@@ -29,10 +29,10 @@ function toColorList(
   return colors.length === 1 ? paletteFrom(colors[0] as string, harmony) : [...colors]
 }
 
-export function resolveOptions(base: MareOptions, input: MareInput): MareOptions {
+export function resolveOptions(base: MareaOptions, input: MareaInput): MareaOptions {
   const expanded = expandPreset(input)
   const { colors, harmony, ...rest } = expanded
-  const next: MareOptions = { ...base }
+  const next: MareaOptions = { ...base }
   for (const [key, value] of Object.entries(rest)) {
     if (value !== undefined && key in defaults) Object.assign(next, { [key]: value })
   }
@@ -59,7 +59,7 @@ function rawPalette(hexes: readonly string[]): Vec3[] {
   return list
 }
 
-export function toVisualState(options: MareOptions): VisualState {
+export function toVisualState(options: MareaOptions): VisualState {
   const numeric = Object.fromEntries(
     NUMERIC_KEYS.map((key) => [key, Number(options[key]) || 0]),
   ) as unknown as NumericOptions
@@ -92,17 +92,17 @@ export const ATTRIBUTE_NAMES = [
   ...Object.keys(defaults).filter((key) => key !== 'style'),
 ].map(toKebab)
 
-export function parseAttribute(name: string, raw: string | null): MareInput {
+export function parseAttribute(name: string, raw: string | null): MareaInput {
   const key = toCamel(name)
   if (raw === null) return {}
   if (key === 'effect') return { style: raw as StyleName }
-  if (key === 'preset' || key === 'harmony' || key === 'colors') return { [key]: raw } as MareInput
+  if (key === 'preset' || key === 'harmony' || key === 'colors') return { [key]: raw } as MareaInput
   const fallback = (defaults as unknown as Record<string, unknown>)[key]
   if (typeof fallback === 'number') {
     const n = Number(raw)
-    return Number.isFinite(n) ? ({ [key]: n } as MareInput) : {}
+    return Number.isFinite(n) ? ({ [key]: n } as MareaInput) : {}
   }
-  if (typeof fallback === 'boolean') return { [key]: raw !== 'false' } as MareInput
-  if (typeof fallback === 'string') return { [key]: raw } as MareInput
+  if (typeof fallback === 'boolean') return { [key]: raw !== 'false' } as MareaInput
+  if (typeof fallback === 'string') return { [key]: raw } as MareaInput
   return {}
 }

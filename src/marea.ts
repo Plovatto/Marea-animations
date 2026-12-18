@@ -2,7 +2,7 @@ import { resolveEasing } from './core/easing'
 import { clamp, damp } from './core/math'
 import { defaults, POINTER_MODES } from './options/defaults'
 import { resolveOptions, toVisualState } from './options/normalize'
-import type { MareInput, MareOptions, PresetName, TransitionOptions } from './options/types'
+import type { MareaInput, MareaOptions, PresetName, TransitionOptions } from './options/types'
 import { Renderer } from './render/renderer'
 import type { UniformValues } from './render/program'
 import { PointerField } from './runtime/pointer'
@@ -11,7 +11,7 @@ import {
   applyFallback,
   createBackgroundSurface,
   createSurface,
-  type MareTarget,
+  type MareaTarget,
   type Surface,
 } from './runtime/surface'
 import { StateTween } from './runtime/tween'
@@ -24,16 +24,16 @@ export interface CycleOptions extends TransitionOptions {
   interval?: number
 }
 
-export type CycleItem = PresetName | (string & {}) | MareInput
+export type CycleItem = PresetName | (string & {}) | MareaInput
 
 const DEG = Math.PI / 180
 
-export class Mare {
+export class Marea {
   readonly canvas: HTMLCanvasElement
   readonly supported: boolean
   readonly ready: Promise<void>
 
-  private config: MareOptions
+  private config: MareaOptions
   private readonly surface: Surface
   private renderer: Renderer | null = null
   private readonly tween: StateTween
@@ -69,11 +69,11 @@ export class Mare {
   private rect: DOMRect | null = null
   private cycleTimer = 0
 
-  static background(input: MareInput = {}): Mare {
-    return new Mare(createBackgroundSurface(), input)
+  static background(input: MareaInput = {}): Marea {
+    return new Marea(createBackgroundSurface(), input)
   }
 
-  constructor(target: MareTarget | Surface, input: MareInput = {}) {
+  constructor(target: MareaTarget | Surface, input: MareaInput = {}) {
     this.surface = isSurface(target) ? target : createSurface(target)
     this.canvas = this.surface.canvas
     this.config = resolveOptions(defaults, input)
@@ -100,7 +100,7 @@ export class Mare {
     else this.renderFrame(performance.now())
   }
 
-  get options(): Readonly<MareOptions> {
+  get options(): Readonly<MareaOptions> {
     return this.config
   }
 
@@ -108,7 +108,7 @@ export class Mare {
     return this.running
   }
 
-  set(input: MareInput, transition: TransitionOptions = {}): this {
+  set(input: MareaInput, transition: TransitionOptions = {}): this {
     const previous = this.config
     this.config = resolveOptions(previous, input)
     if (previous.quality !== this.config.quality) {
@@ -188,7 +188,7 @@ export class Mare {
     return new Promise((resolve) => this.canvas.toBlob(resolve, type, quality))
   }
 
-  toJSON(): MareInput {
+  toJSON(): MareaInput {
     const {
       quality,
       fps,

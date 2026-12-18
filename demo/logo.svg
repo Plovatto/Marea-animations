@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 5 40 40">
+  <defs>
+    <mask id="notch">
+      <rect x="0" y="0" width="48" height="50" fill="#fff"/>
+      <circle cx="36" cy="13" r="7" fill="#000"/>
+    </mask>
+    <clipPath id="tide"><circle cx="24" cy="25" r="11.5"/></clipPath>
+  </defs>
+  <circle cx="24" cy="25" r="17" fill="none" stroke="#0d1f2b" stroke-width="4.5" mask="url(#notch)"/>
+  <path clip-path="url(#tide)" d="M0 26Q6 22 12 26T24 26T36 26T48 26V48H0Z" fill="#1a9ca6"/>
+  <circle cx="36" cy="13" r="4.3" fill="#f3c86e"/>
+</svg>

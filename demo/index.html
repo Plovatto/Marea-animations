@@ -6,18 +6,45 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="Maré: elegant animated WebGL backgrounds with silk, mesh, aurora, liquid, lines and blobs. Zero dependencies."
+      content="Marea: elegant animated WebGL backgrounds with silk, mesh, aurora, liquid, lines and blobs. Zero dependencies."
     />
-    <title>Maré · animated WebGL backgrounds</title>
+    <title>Marea · animated WebGL backgrounds</title>
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <div id="stage" class="stage"></div>
 
     <header class="topbar">
-      <a class="brand" href="https://github.com/Plovatto/mare-animations">Maré</a>
+      <a class="brand" href="https://github.com/Plovatto/marea-animations">
+        <svg class="brand-mark" viewBox="4 5 40 40" width="28" height="28" aria-hidden="true">
+          <defs>
+            <mask id="brand-notch">
+              <rect x="0" y="0" width="48" height="50" fill="#fff"></rect>
+              <circle cx="36" cy="13" r="7" fill="#000"></circle>
+            </mask>
+            <clipPath id="brand-tide"><circle cx="24" cy="25" r="11.5"></circle></clipPath>
+          </defs>
+          <circle
+            cx="24"
+            cy="25"
+            r="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4.5"
+            mask="url(#brand-notch)"
+          ></circle>
+          <path
+            clip-path="url(#brand-tide)"
+            d="M0 26Q6 22 12 26T24 26T36 26T48 26V48H0Z"
+            fill="#1a9ca6"
+          ></path>
+          <circle cx="36" cy="13" r="4.3" fill="#f3c86e"></circle>
+        </svg>
+        <span>Marea</span>
+      </a>
       <nav class="topbar-actions">
-        <a class="link" href="https://github.com/Plovatto/mare-animations" data-i18n="github"
+        <a class="link" href="https://github.com/Plovatto/marea-animations" data-i18n="github"
           >GitHub</a
         >
         <button class="pill" id="lang" type="button" aria-label="Language">PT</button>
@@ -37,7 +64,7 @@
       </div>
       <div class="install">
         <code class="install-command" id="install-command"
-          >npm install @plovatto/mare-animations</code
+          >npm install @plovatto/marea-animations</code
         >
         <button class="button small" id="copy-install" type="button" data-i18n="copy">Copy</button>
       </div>
