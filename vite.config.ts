@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config'
+import { localizedSeo } from './vite.seo'
 
 const library = {
   build: {
@@ -21,6 +22,7 @@ const library = {
 const demo = {
   root: 'demo',
   base: './',
+  plugins: [localizedSeo()],
   build: {
     outDir: '../dist-demo',
     emptyOutDir: true,

@@ -1,6 +1,7 @@
 export type Lang = 'en' | 'pt'
 
 const en = {
+  pageTitle: 'Marea · animated WebGL backgrounds',
   github: 'GitHub',
   title: 'Motion that feels like silk.',
   lede: 'Six living surfaces, a dozen presets and every motion under your control. One import, one line.',
@@ -53,6 +54,7 @@ const en = {
 export type MessageKey = keyof typeof en
 
 const pt: Record<MessageKey, string> = {
+  pageTitle: 'Marea · fundos animados em WebGL',
   github: 'GitHub',
   title: 'Movimento com toque de seda.',
   lede: 'Seis superfícies vivas, uma dúzia de presets e todo o movimento sob o seu controle. Um import, uma linha.',
@@ -104,13 +106,18 @@ const pt: Record<MessageKey, string> = {
 
 const dictionaries: Record<Lang, Record<MessageKey, string>> = { en, pt }
 
-export const initialLang = (): Lang =>
-  navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'
+const isEnglishRoute = (): boolean => /\/en\/?$/.test(window.location.pathname)
+
+export const initialLang = (): Lang => {
+  if (isEnglishRoute()) return 'en'
+  return navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'
+}
 
 export const translate = (lang: Lang, key: MessageKey): string => dictionaries[lang][key]
 
 export function applyTranslations(lang: Lang): void {
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
+  document.title = translate(lang, 'pageTitle')
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
     node.textContent = translate(lang, node.dataset.i18n as MessageKey)
   })
