@@ -1,6 +1,6 @@
 {
   "name": "@plovatto/marea-animations",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Animated WebGL backgrounds: silk, mesh gradient, aurora, liquid metal, flowing lines, lava blobs, waves, dunes, flow fields and ribbons. Zero dependencies.",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/Plovatto/marea-animations.git"
   },
-  "homepage": "https://plovatto.github.io/marea-animations/",
+  "homepage": "https://marea-animations.plovatto.dev/",
   "bugs": "https://github.com/Plovatto/marea-animations/issues",
   "keywords": [
     "webgl",
